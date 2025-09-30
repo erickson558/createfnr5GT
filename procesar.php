@@ -62,7 +62,7 @@ function generarXML($user, $pass, $numero) {
       </cai3:MOId>
       <cai3:MOAttributes>
         <amx:SetPrepaidMobile msisdn="' . $numero . '">
-          <amx:Usecase>CREATE_FNR_3</amx:Usecase>
+          <amx:Usecase>CREATE_FNR_5</amx:Usecase>
           <amx:msisdn>' . $numero . '</amx:msisdn>
           <amx:WFC/>
         </amx:SetPrepaidMobile>
@@ -125,13 +125,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $encabezado = array_map('strtolower', $primeraFila);
             $indice_numero = false;
             foreach ($encabezado as $i => $col) {
-                if (in_array($col, ['numero', 'macaddress', 'msisdn'])) {
+                if (in_array($col, ['numero', 'msisdn'])) {
                     $indice_numero = $i;
                     break;
                 }
             }
             if ($indice_numero === false) {
-                enviarMensaje('❌ No se encontró ninguna columna válida (numero, macaddress o msisdn).');
+                enviarMensaje('❌ No se encontró ninguna columna válida (numero o msisdn).');
                 fclose($log);
                 exit;
             }
